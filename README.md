@@ -1,41 +1,23 @@
 # Sales Metrics Pipeline
 
-Automated data extraction and reporting pipeline for sales/call center metrics. Built to reduce manual reporting overhead by automating hourly data pulls from CRM and dialer systems.
+Python and Selenium script that logs into a call center dialer, downloads the daily sales reports, and files them by date. I built it to replace about 30 minutes a day of manual data entry.
 
-## Features
+## How it works
+1. Logs into the dialer with credentials from a `.env` file
+2. Opens the report page and picks the date and call type
+3. Downloads each CSV and moves it to `data/raw/<date>/`
 
-- **Automated Web Scraping**: Selenium-based extraction from legacy CRM/dialer platforms
-- **Scheduled Execution**: Runs hourly via Windows Task Scheduler
-- **Organized Data Storage**: Auto-sorts raw data by date
-- **Environment-Based Config**: Credentials stored securely in `.env`
-
-## Tech Stack
-
-- Python 3.x
-- Selenium + WebDriver Manager
-- Pandas (for data processing)
-- python-dotenv
+I ran it hourly with Windows Task Scheduler.
 
 ## Setup
-
 1. Clone the repo
-2. Create virtual environment: `python -m venv venv`
-3. Activate: `venv\Scripts\activate`
+2. Create a virtual environment: `python -m venv venv`
+3. Activate it: `venv\Scripts\activate`
 4. Install dependencies: `pip install -r requirements.txt`
 5. Copy `.env.example` to `.env` and add your credentials
+6. Run it: `python src/scrapers/telephony_scraper.py`
 
-## Project Structure
-```
-sales-metrics-pipeline/
-├── src/
-│   └── scrapers/        # Web scraping modules
-├── data/
-│   ├── raw/             # Downloaded CSVs by date
-│   └── processed/       # Cleaned/transformed data
-├── outputs/             # Final reports
-└── .env.example         # Credential template
-```
+The script creates `data/raw/` the first time it saves a report. It was written for one specific dialer, so the page names would need changing to use it anywhere else.
 
-## Use Case
-
-Originally built to automate hourly sales and compliance reporting, reducing manual data entry from ~30 min/day to zero.
+## Built with
+Python, Selenium, webdriver-manager, python-dotenv
